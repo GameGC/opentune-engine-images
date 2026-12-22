@@ -1,0 +1,22 @@
+FROM nvidia/cuda:12.8.1-devel-ubuntu24.04 AS build
+ENV DEBIAN_FRONTEND=noninteractive CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup CARGO_BUILD_JOBS=2 CARGO_TERM_COLOR=never PATH=/opt/cargo/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config libssl-dev cmake clang libclang-dev \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+RUN git clone --filter=blob:none --no-checkout https://github.com/christopherthompson81/inference.rs /src \
+    && git -C /src checkout a5aa946283755653596acb0b14f4b2a71243dc2a \
+    && test "$(git -C /src rev-parse HEAD)" = "a5aa946283755653596acb0b14f4b2a71243dc2a" \
+    && sed -i 's/target-cpu=native/target-cpu=x86-64-v3/' /src/.cargo/config.toml \
+    && cd /src && cargo build --release --locked -p inference-cli --features cuda \
+    && install -D /src/target/release/inference /opt/inference/bin/inference
+
+FROM nvidia/cuda:12.8.1-devel-ubuntu24.04
+ENV DEBIAN_FRONTEND=noninteractive HF_HOME=/tmp/opentune-hf
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates python3 \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /tmp/opentune-hf
+COPY --from=build /opt/inference/bin/inference /opt/inference/bin/inference
+COPY --from=build /src/chat_templates /chat_templates
+WORKDIR /tmp/opentune-hf
