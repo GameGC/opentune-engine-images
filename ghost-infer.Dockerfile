@@ -9,13 +9,13 @@ RUN git clone --depth 1 --branch v0.6.0 https://github.com/affifuddin-hazam/ghos
     && sed -i 's/target-cpu=native/target-cpu=x86-64-v3/' /opt/ghost-infer/.cargo/config.toml \
     && cd /opt/ghost-infer && cargo build --release --locked
 
-FROM nvidia/cuda:12.8.1-devel-ubuntu24.04
+FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04
 ENV DEBIAN_FRONTEND=noninteractive GHOST_INFER_NVRTC=/opt/ghost-infer/nvrtc/libnvrtc.so.12
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates python3 \
+    && apt-get install -y --no-install-recommends ca-certificates python3 cuda-nvrtc-12-8 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /opt/ghost-infer/target/release/ghost-infer /opt/ghost-infer/target/release/ghost-infer
-RUN nvrtc="$(find /usr/local/cuda /usr/local/cuda-12.8 -path '*/stubs/*' -prune -o -name 'libnvrtc.so.12*' -type f -print 2>/dev/null | grep -v -E 'builtins|\.alt\.' | head -n 1)" \
+RUN nvrtc="$(find /usr/local/cuda-12.8/targets /usr/local/cuda -path '*/stubs/*' -prune -o -name 'libnvrtc.so.12*' -type f -print 2>/dev/null | grep -v -E 'builtins|\.alt\.' | head -n 1)" \
     && test -n "$nvrtc" \
     && mkdir -p /opt/ghost-infer/nvrtc \
     && ln -sf "$nvrtc" /opt/ghost-infer/nvrtc/libnvrtc.so.12 \

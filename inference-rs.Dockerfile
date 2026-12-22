@@ -1,5 +1,5 @@
 FROM nvidia/cuda:12.8.1-devel-ubuntu24.04 AS build
-ENV DEBIAN_FRONTEND=noninteractive CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup CARGO_BUILD_JOBS=2 CARGO_TERM_COLOR=never PATH=/opt/cargo/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ENV DEBIAN_FRONTEND=noninteractive CARGO_HOME=/opt/cargo RUSTUP_HOME=/opt/rustup CARGO_BUILD_JOBS=2 CARGO_TERM_COLOR=never CUDA_COMPUTE_CAP=80,90 PATH=/opt/cargo/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl git build-essential pkg-config libssl-dev cmake clang libclang-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -11,7 +11,7 @@ RUN git clone --filter=blob:none --no-checkout https://github.com/christophertho
     && cd /src && cargo build --release --locked -p inference-cli --features cuda \
     && install -D /src/target/release/inference /opt/inference/bin/inference
 
-FROM nvidia/cuda:12.8.1-devel-ubuntu24.04
+FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04
 ENV DEBIAN_FRONTEND=noninteractive HF_HOME=/tmp/opentune-hf
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates python3 \
