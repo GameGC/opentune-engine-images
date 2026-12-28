@@ -16,4 +16,5 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /models
 COPY --from=build /opt/tinyllm/bin/tinyllm /opt/tinyllm/bin/tinyllm
+RUN /opt/tinyllm/bin/tinyllm --version
 WORKDIR /opt/tinyllm
