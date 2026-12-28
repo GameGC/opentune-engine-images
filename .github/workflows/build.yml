@@ -4,8 +4,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '*.Dockerfile'
-      - '.github/workflows/build.yml'
+      - 'ghost-infer.Dockerfile'
+      - 'inference-rs.Dockerfile'
+      - 'frink.Dockerfile'
 
 permissions:
   contents: read
