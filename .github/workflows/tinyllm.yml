@@ -28,5 +28,5 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/gamegc/tinyllm-gpu:33a8c0b
+            ghcr.io/gamegc/tinyllm-gpu:b709d5d
             ghcr.io/gamegc/tinyllm-gpu:latest
