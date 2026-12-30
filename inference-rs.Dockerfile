@@ -19,5 +19,4 @@ RUN apt-get update \
     && mkdir -p /tmp/opentune-hf
 COPY --from=build /opt/inference/bin/inference /opt/inference/bin/inference
 COPY --from=build /src/chat_templates /chat_templates
-RUN /opt/inference/bin/inference --version
 WORKDIR /tmp/opentune-hf
