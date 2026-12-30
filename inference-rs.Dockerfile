@@ -5,8 +5,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
 RUN git clone --filter=blob:none --no-checkout https://github.com/christopherthompson81/inference.rs /src \
-    && git -C /src checkout a5aa946283755653596acb0b14f4b2a71243dc2a \
-    && test "$(git -C /src rev-parse HEAD)" = "a5aa946283755653596acb0b14f4b2a71243dc2a" \
+    && git -C /src checkout b825670a094672271dd66b89f6c6215662098e93 \
+    && test "$(git -C /src rev-parse HEAD)" = "b825670a094672271dd66b89f6c6215662098e93" \
     && sed -i 's/target-cpu=native/target-cpu=x86-64-v3/' /src/.cargo/config.toml \
     && cd /src && cargo build --release --locked -p inference-cli --features cuda \
     && install -D /src/target/release/inference /opt/inference/bin/inference
@@ -19,4 +19,5 @@ RUN apt-get update \
     && mkdir -p /tmp/opentune-hf
 COPY --from=build /opt/inference/bin/inference /opt/inference/bin/inference
 COPY --from=build /src/chat_templates /chat_templates
+RUN /opt/inference/bin/inference --version
 WORKDIR /tmp/opentune-hf

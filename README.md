@@ -1,7 +1,7 @@
 Prebuilt CUDA images for OpenTune inference engines.
 
 - `ghost-infer.Dockerfile` — ghost-infer v0.6.0 (`b7d9df84c3779aa157ec7d984ff0162d401fafc6`)
-- `inference-rs.Dockerfile` — inference.rs commit `a5aa946283755653596acb0b14f4b2a71243dc2a`
+- `inference-rs.Dockerfile` — inference.rs commit `b825670a094672271dd66b89f6c6215662098e93`
 - `frink.Dockerfile` — frink v0.80.0 (`0efa9a530661eb4b53c597ea07726e970e254987`)
 - `tinyllm.Dockerfile` — tinyllm commit `b709d5d656801bd9db30fb176cabee188e3e0a62`
 

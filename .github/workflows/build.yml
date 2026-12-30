@@ -35,7 +35,7 @@ jobs:
 
   inference-rs:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v7
       - uses: docker/login-action@v3
@@ -50,7 +50,7 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ghcr.io/gamegc/inference-rs-gpu:a5aa946
+            ghcr.io/gamegc/inference-rs-gpu:b825670
             ghcr.io/gamegc/inference-rs-gpu:latest
 
   frink:
