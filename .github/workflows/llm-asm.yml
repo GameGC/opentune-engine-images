@@ -1,0 +1,32 @@
+name: Build llm-asm image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'llm-asm.Dockerfile'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  llm-asm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: llm-asm.Dockerfile
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/gamegc/llm-asm-gpu:2c67a788
+            ghcr.io/gamegc/llm-asm-gpu:latest

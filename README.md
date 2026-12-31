@@ -4,5 +4,6 @@ Prebuilt CUDA images for OpenTune inference engines.
 - `inference-rs.Dockerfile` — inference.rs commit `b825670a094672271dd66b89f6c6215662098e93`
 - `frink.Dockerfile` — frink v0.80.0 (`0efa9a530661eb4b53c597ea07726e970e254987`)
 - `tinyllm.Dockerfile` — tinyllm commit `b709d5d656801bd9db30fb176cabee188e3e0a62`
+- `llm-asm.Dockerfile` — llm.asm binaries from `ghcr.io/gamegc/llm-asm-gpu-test` without its bundled test model
 
-The workflow builds and pushes `ghcr.io/gamegc/ghost-infer-gpu`, `ghcr.io/gamegc/inference-rs-gpu`, `ghcr.io/gamegc/frink-gpu` and `ghcr.io/gamegc/tinyllm-gpu`.
+The workflow builds and pushes `ghcr.io/gamegc/ghost-infer-gpu`, `ghcr.io/gamegc/inference-rs-gpu`, `ghcr.io/gamegc/frink-gpu`, `ghcr.io/gamegc/tinyllm-gpu` and `ghcr.io/gamegc/llm-asm-gpu`.
