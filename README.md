@@ -1,4 +1,4 @@
-Prebuilt CUDA images for OpenTune inference engines.
+Prebuilt container images for OpenTune inference engines.
 
 - `ghost-infer.Dockerfile` — ghost-infer v0.6.0 (`b7d9df84c3779aa157ec7d984ff0162d401fafc6`)
 - `inference-rs.Dockerfile` — inference.rs commit `b825670a094672271dd66b89f6c6215662098e93`

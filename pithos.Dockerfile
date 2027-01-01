@@ -9,7 +9,7 @@ RUN git clone --depth 1 --branch v0.9.7.1 https://github.com/benmaster82/Pithos 
     && install -D /src/build/pithos /opt/pithos/bin/pithos
 
 FROM ubuntu:24.04
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates python3 ocl-icd-libopencl1 libvulkan1 \
     && rm -rf /var/lib/apt/lists/*
