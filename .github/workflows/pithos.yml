@@ -1,0 +1,34 @@
+name: Build pithos image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pithos.Dockerfile'
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  pithos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: pithos.Dockerfile
+          push: true
+          provenance: false
+          tags: |
+            ghcr.io/gamegc/pithos-gpu:v0.9.7.1
+            ghcr.io/gamegc/pithos-gpu:latest
+      - run: echo "${{ steps.build.outputs.digest }}"
